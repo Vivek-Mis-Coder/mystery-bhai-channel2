@@ -224,7 +224,7 @@
     <div class="row"><span class="tick">✓</span><span>Join now and see today's updates live</span></div>
   </div>
 
-  <a href="#" id="joinBtn" class="cta">
+  <a href="https://t.me/+cn7Tr4ZvyFc2MTBl" id="joinBtn" class="cta">
     <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L2 10.5l6.5 2.3L11 20l3.5-5.2L22 2z" fill="#06202b"/><path d="M8.5 12.8L19 6l-9 9-1.5-2.2z" fill="#4A9FD4"/></svg>
     JOIN FREE TELEGRAM
   </a>
@@ -258,42 +258,13 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 
 <script>
-  // ---- Telegram destination (static fallback only — normally the server
-  // returns a fresh single-use invite link from /api/join2) ----
-  var FALLBACK_LINK = "https://t.me/+cn7Tr4ZvyFc2MTBl";
-  var JOIN_API = "https://mystery-bhai-vivek.vercel.app/api/join2";
-  var pageLoadTs = Date.now();
-
-  function getCookie(name){
-    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return m ? decodeURIComponent(m[1]) : '';
-  }
-
+  // ---- Telegram destination (static link, hardcoded in the button's href) ----
+  // Click fires the Meta Pixel Subscribe event, then the browser follows the
+  // normal href straight to Telegram. No backend call, no single-use links.
   document.getElementById('joinBtn').addEventListener('click', function(ev){
-    ev.preventDefault();
-    var btn = this;
-    btn.style.opacity = '0.7';
-    btn.style.pointerEvents = 'none';
-
-    var payload = {
-      dwell: Date.now() - pageLoadTs,
-      fbc: getCookie('_fbc'),
-      fbp: getCookie('_fbp'),
-      url: window.location.href
-    };
-
-    fetch(JOIN_API, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        window.location.href = (data && data.url) ? data.url : FALLBACK_LINK;
-      })
-      .catch(function () {
-        window.location.href = FALLBACK_LINK;
-      });
+    if (typeof fbq === 'function') {
+      fbq('track', 'Subscribe');
+    }
   });
 
   // ---- Recurring urgency timer (visual pacing only, loops every 5 min) ----
