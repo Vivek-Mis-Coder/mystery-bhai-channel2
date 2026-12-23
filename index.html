@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MYSTERY BHAI — Official Telegram Channel</title>
+<meta name="description" content="Join the official MYSTERY BHAI Telegram channel for daily Cricket, Football & Tennis analysis and match updates." />
+<meta property="og:title" content="MYSTERY BHAI — Official Telegram Channel" />
+<meta property="og:description" content="Daily Cricket, Football & Tennis analysis. Join free." />
+<meta property="og:image" content="assets/logo.jpg" />
+<link rel="icon" href="assets/logo.jpg" />
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-2:#111214;
+    --gold:#D4A017;
+    --gold-2:#F5C542;
+    --blue:#4A9FD4;
+    --blue-2:#7EC8F0;
+    --green:#2ECC71;
+    --red:#FF5A5F;
+    --card-border: rgba(212,160,23,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(74,159,212,0.18), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(212,160,23,0.14), transparent 50%),
+      var(--black);
+    color:#f2f2f2;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:22px 14px 34px;
+  }
+  .wrap{width:100%;max-width:430px;}
+
+  .badges-top{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:18px;
+  }
+  .pill{
+    display:flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;letter-spacing:0.4px;
+    padding:6px 10px;border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .pill.live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+  .pill.limited{color:var(--gold-2);border-color:rgba(212,160,23,0.4);background:rgba(212,160,23,0.08);}
+
+  .profile{text-align:center;margin-bottom:18px;}
+  .avatar-ring{
+    width:96px;height:96px;border-radius:50%;margin:0 auto 10px;
+    padding:3px;
+    background: conic-gradient(from 180deg, var(--gold), var(--blue), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 22px rgba(212,160,23,0.35);
+    position:relative;
+  }
+  .avatar-ring img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;
+    border:3px solid var(--black);
+  }
+  .verified{
+    position:absolute;bottom:2px;right:2px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--blue);border:3px solid var(--black);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:#fff;font-weight:900;
+  }
+  .channel-name{
+    font-size:26px;font-weight:900;letter-spacing:0.5px;
+    background:linear-gradient(90deg,var(--gold-2),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:4px 0 2px;
+  }
+  .channel-sub{font-size:12.5px;color:#b9c3cc;display:flex;gap:6px;justify-content:center;align-items:center;}
+  .channel-sub .sep{opacity:.5;}
+
+  .pass-card{
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    background:linear-gradient(160deg, rgba(212,160,23,0.07), rgba(74,159,212,0.05) 60%, rgba(255,255,255,0.02));
+    padding:18px 18px 16px;
+    margin-bottom:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .pass-card::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(212,160,23,0.18), transparent 55%);
+    pointer-events:none;
+  }
+  .pass-head{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;color:var(--gold-2);font-weight:700;letter-spacing:0.6px;
+    margin-bottom:14px;
+  }
+  .pass-head span.id{color:#8a919a;font-weight:600;letter-spacing:0.3px;}
+  .pass-route{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+  .pass-route .from, .pass-route .to{flex:1;}
+  .pass-route .to{text-align:right;}
+  .pass-route .label{font-size:10px;color:#8a919a;letter-spacing:1px;margin-bottom:3px;}
+  .pass-route .place{font-size:19px;font-weight:800;color:#fff;}
+  .pass-route .place.gold{color:var(--gold-2);}
+  .pass-route .sub{font-size:10.5px;color:#7f8790;margin-top:2px;}
+  .pass-route .plane{font-size:18px;color:var(--blue-2);margin:10px 10px 0;align-self:center;}
+  .pass-fields{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    border-top:1px dashed rgba(255,255,255,0.12);
+    padding-top:12px;margin-bottom:14px;
+  }
+  .pass-fields div{font-size:9.5px;color:#8a919a;letter-spacing:0.6px;}
+  .pass-fields b{display:block;font-size:12.5px;color:#fff;margin-top:3px;letter-spacing:0;}
+  .pass-fields b.green{color:var(--green);}
+  .barcode{
+    height:34px;border-radius:6px;margin-bottom:2px;
+    background-image: repeating-linear-gradient(90deg, #e9e9e9 0 2px, transparent 2px 5px, #e9e9e9 5px 7px, transparent 7px 11px, #e9e9e9 11px 12px, transparent 12px 16px);
+    opacity:0.85;
+  }
+
+  .badge-row{display:flex;gap:8px;margin-bottom:16px;}
+  .badge{
+    flex:1;text-align:center;border-radius:12px;padding:10px 4px;
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  }
+  .badge .ic{font-size:17px;margin-bottom:4px;}
+  .badge .t1{font-size:11.5px;font-weight:800;color:#fff;}
+  .badge .t2{font-size:9px;color:#8a919a;margin-top:1px;}
+
+  .checklist{margin-bottom:18px;}
+  .checklist .row{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#e4e7ea;margin-bottom:9px;}
+  .checklist .tick{
+    width:18px;height:18px;border-radius:50%;background:var(--green);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+    font-size:11px;color:#06210f;font-weight:900;
+  }
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;
+    font-size:16px;font-weight:800;letter-spacing:0.3px;color:#06202b;
+    background:linear-gradient(90deg,var(--blue-2),var(--blue));
+    box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 10px 26px -8px rgba(74,159,212,0.65);
+    text-decoration:none;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  .cta svg{width:19px;height:19px;}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 10px 26px -8px rgba(74,159,212,0.65);}
+    50%{box-shadow:0 0 0 1px rgba(255,255,255,0.12), 0 10px 34px -4px rgba(74,159,212,0.9);}
+  }
+  .credit{text-align:center;font-size:10.5px;color:#5c636b;margin-top:10px;}
+
+  .urgency{
+    margin-top:20px;border-radius:14px;padding:13px 14px;
+    background:rgba(255,90,95,0.06);border:1px solid rgba(255,90,95,0.25);
+  }
+  .urgency-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#ffb3b5;margin-bottom:8px;}
+  .urgency-top b{color:#ff8086;font-variant-numeric:tabular-nums;}
+  .bar-track{height:7px;border-radius:5px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:8px;}
+  .bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green),var(--gold-2),var(--red));width:100%;transition:width 1s linear;}
+  .urgency-bottom{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#9aa0a6;}
+  .urgency-bottom b{color:var(--gold-2);}
+
+  .footer{text-align:center;margin-top:22px;font-size:10px;color:#4a4f54;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badges-top">
+    <div class="pill live"><span class="dot"></span>OFFICIAL CHANNEL</div>
+    <div class="pill limited">⚡ LIMITED FREE ENTRY</div>
+  </div>
+
+  <div class="profile">
+    <div class="avatar-ring">
+      <img src="assets/logo.jpg" alt="MYSTERY BHAI logo" />
+      <div class="verified">✓</div>
+    </div>
+    <div class="channel-name">MYSTERY BHAI</div>
+    <div class="channel-sub">
+      <span>👥 14.8K+ Members</span><span class="sep">•</span><span>Sports News &amp; Analysis</span>
+    </div>
+  </div>
+
+  <div class="pass-card">
+    <div class="pass-head"><span>🎟 MATCH DAY PASS</span><span class="id">ID: MB-14833</span></div>
+    <div class="pass-route">
+      <div class="from">
+        <div class="label">FROM</div>
+        <div class="place">YOU</div>
+        <div class="sub">You are here</div>
+      </div>
+      <div class="plane">✈</div>
+      <div class="to">
+        <div class="label">TO</div>
+        <div class="place gold">MYSTERY BHAI</div>
+        <div class="sub">Telegram channel</div>
+      </div>
+    </div>
+    <div class="pass-fields">
+      <div>ACCESS<b>FREE</b></div>
+      <div>CONTENT<b>DAILY</b></div>
+      <div>STATUS<b class="green">● LIVE</b></div>
+    </div>
+    <div class="barcode"></div>
+  </div>
+
+  <div class="badge-row">
+    <div class="badge"><div class="ic">🏆</div><div class="t1">Daily</div><div class="t2">Updates</div></div>
+    <div class="badge"><div class="ic">💯</div><div class="t1">100% Free</div><div class="t2">No Paywall</div></div>
+    <div class="badge"><div class="ic">🛡️</div><div class="t1">Trusted</div><div class="t2">Sports Brand</div></div>
+  </div>
+
+  <div class="checklist">
+    <div class="row"><span class="tick">✓</span><span>Daily Cricket, Football &amp; Tennis match analysis</span></div>
+    <div class="row"><span class="tick">✓</span><span>Match previews, stats &amp; highlights — before anyone else</span></div>
+    <div class="row"><span class="tick">✓</span><span>Join now and see today's updates live</span></div>
+  </div>
+
+  <a href="#" id="joinBtn" class="cta">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L2 10.5l6.5 2.3L11 20l3.5-5.2L22 2z" fill="#06202b"/><path d="M8.5 12.8L19 6l-9 9-1.5-2.2z" fill="#4A9FD4"/></svg>
+    JOIN FREE TELEGRAM
+  </a>
+  <div class="credit">Ads managed &amp; published by @mysterybhai0099</div>
+
+  <div class="urgency">
+    <div class="urgency-top"><span>⏳ Free Invite Closing In</span><b id="timer">05:00</b></div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <div class="urgency-bottom"><span>⚡ Fast Joining Active</span><b id="spotsLeft">Only 14 Free Spots Left</b></div>
+  </div>
+
+  <div class="footer">© 2026 MYSTERY BHAI. All Rights Reserved.</div>
+</div>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2130500274505963');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2130500274505963&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<script>
+  // ---- Telegram destination (invite link) ----
+  var TELEGRAM_LINK = "https://t.me/+cn7Tr4ZvyFc2MTBl";
+
+  document.getElementById('joinBtn').addEventListener('click', function(ev){
+    ev.preventDefault();
+    try{
+      if (window.fbq) {
+        fbq('track', 'Lead', {content_name: 'MYSTERY BHAI Telegram Join'});
+      }
+    }catch(e){}
+    setTimeout(function(){
+      window.location.href = TELEGRAM_LINK;
+    }, 150);
+  });
+
+  // ---- Recurring urgency timer (visual pacing only, loops every 5 min) ----
+  (function(){
+    var total = 300; // seconds
+    var timerEl = document.getElementById('timer');
+    var barEl = document.getElementById('barFill');
+    var spotsEl = document.getElementById('spotsLeft');
+    var remaining = total;
+    var spots = 14;
+
+    function render(){
+      var m = Math.floor(remaining/60);
+      var s = remaining%60;
+      timerEl.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+      barEl.style.width = (remaining/total*100)+'%';
+    }
+    render();
+    setInterval(function(){
+      remaining--;
+      if(remaining <= 0){
+        remaining = total;
+        spots = 10 + Math.floor(Math.random()*8); // 10-17, resets each cycle
+      } else if (remaining % 40 === 0 && spots > 6){
+        spots--; // occasionally ticks down within a cycle
+        spotsEl.textContent = 'Only ' + spots + ' Free Spots Left';
+      }
+      render();
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
