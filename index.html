@@ -258,19 +258,42 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 
 <script>
-  // ---- Telegram destination (invite link) ----
-  var TELEGRAM_LINK = "https://t.me/+cn7Tr4ZvyFc2MTBl";
+  // ---- Telegram destination (static fallback only — normally the server
+  // returns a fresh single-use invite link from /api/join2) ----
+  var FALLBACK_LINK = "https://t.me/+cn7Tr4ZvyFc2MTBl";
+  var JOIN_API = "https://mystery-bhai-vivek.vercel.app/api/join2";
+  var pageLoadTs = Date.now();
+
+  function getCookie(name){
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
 
   document.getElementById('joinBtn').addEventListener('click', function(ev){
     ev.preventDefault();
-    try{
-      if (window.fbq) {
-        fbq('track', 'Subscribe', {content_name: 'MYSTERY BHAI Telegram Join'});
-      }
-    }catch(e){}
-    setTimeout(function(){
-      window.location.href = TELEGRAM_LINK;
-    }, 300);
+    var btn = this;
+    btn.style.opacity = '0.7';
+    btn.style.pointerEvents = 'none';
+
+    var payload = {
+      dwell: Date.now() - pageLoadTs,
+      fbc: getCookie('_fbc'),
+      fbp: getCookie('_fbp'),
+      url: window.location.href
+    };
+
+    fetch(JOIN_API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        window.location.href = (data && data.url) ? data.url : FALLBACK_LINK;
+      })
+      .catch(function () {
+        window.location.href = FALLBACK_LINK;
+      });
   });
 
   // ---- Recurring urgency timer (visual pacing only, loops every 5 min) ----
